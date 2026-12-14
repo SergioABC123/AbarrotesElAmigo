@@ -17,11 +17,12 @@ Visita `http://localhost:8000`. Para detenerlo, pulsa `Ctrl+C` en la terminal.
 Todo el contenido editable está en `dist/data.js`:
 
 - `window.STORE`: configuración general, incluido el nombre provisional **Pendiente** y el teléfono.
-- `window.PRODUCTS`: catálogo; cambia nombres, precios, descripciones, imágenes y características de cada pieza.
+- `window.PRODUCTS`: catálogo comercial de relojes sin modificaciones y centenarios. Las fichas con `preview: true` son muestras sin consulta de compra. Sustitúyelas por los relojes disponibles cuando tengas sus datos.
+- `window.CUSTOMIZED_WATCHES`: galería de personalizaciones. Cada entrada tiene un nombre y la ruta de una foto. Estas entradas quedan fuera de la búsqueda, los precios y las consultas del catálogo.
 
 Los precios se escriben como números, sin `$`, comas ni texto; por ejemplo, `12500`. La tienda los muestra en pesos mexicanos (MXN). Mantén un identificador distinto para cada producto y conserva los nombres de las propiedades existentes.
 
-Cuando hayas añadido tus precios y descripciones reales, cambia `pricesAreExamples: true` a `pricesAreExamples: false` para ocultar los avisos de datos de ejemplo. Marca una sola pieza con `featured: true` para mostrarla en la portada.
+Cuando hayas añadido tus precios y descripciones reales, cambia `pricesAreExamples: true` a `pricesAreExamples: false` para ocultar los avisos de datos de ejemplo. Marca con `featured: true` el reloj en stock que quieres mostrar en la portada y agrega su fotografía.
 
 El teléfono se configura una sola vez en `STORE.phone`. Escribe únicamente dígitos, con código de país, sin `+`, espacios ni guiones; por ejemplo, un número mexicano con prefijo `52`. Inicialmente está vacío: los enlaces de pedido quedan deshabilitados y la página muestra un aviso hasta que lo completes.
 
@@ -29,7 +30,7 @@ El teléfono se configura una sola vez en `STORE.phone`. Escribe únicamente dí
 
 Copia los archivos a `dist/assets/` y cambia la ruta de la imagen en el producto correspondiente; por ejemplo, `assets/reloj-verde.png`. Usa nombres de archivo sencillos y respeta mayúsculas y minúsculas. Los marcadores de imagen se identifican como provisionales hasta incorporar los archivos originales.
 
-En cada producto cuya imagen ya sea una fotografía real, cambia `illustration: true` a `illustration: false`. Así desaparece el rótulo «Vista ilustrativa». Las nueve imágenes mostradas en el chat no estuvieron disponibles como archivos descargables durante la construcción; los SVG incluidos son ilustraciones provisionales, no copias de esas fotos.
+En cada producto cuya imagen ya sea una fotografía real, cambia `illustration: true` a `illustration: false`. Así desaparece el rótulo «Vista ilustrativa».
 
 ```js
 {
@@ -38,6 +39,7 @@ En cada producto cuya imagen ya sea una fotografía real, cambia `illustration: 
   price: 18500,
   category: 'relojes', // o 'centenarios'
   model: 'Santos',
+  reference: 'Tu referencia de fábrica',
   color: 'Verde',
   strap: 'Piel', // 'Brazalete' u otro valor
   image: 'assets/reloj-verde.png',
@@ -60,4 +62,4 @@ Mantén `index.html`, los archivos CSS y JavaScript y la carpeta `assets/` con s
 
 Los filtros y el cambio de tema funcionan en el navegador. La elección de modo claro u oscuro se guarda localmente mediante `localStorage` cuando el navegador lo permite.
 
-Esta versión no procesa pagos, envíos ni pedidos, y no mantiene inventario real. El contacto para consultar una pieza abre WhatsApp cuando hayas configurado el teléfono. El catálogo presenta personalizaciones **aftermarket**: es una tienda independiente y no una tienda oficial de Cartier. Sustituye los datos de ejemplo y confirma las características reales de las piezas antes de publicar la oferta definitiva.
+Esta versión permite consultar piezas por WhatsApp cuando configuras el teléfono. Los pagos, envíos y pedidos se gestionan fuera del sitio. La tienda es independiente de Cartier. Sustituye los datos de ejemplo y confirma las características de las piezas antes de publicar el catálogo.

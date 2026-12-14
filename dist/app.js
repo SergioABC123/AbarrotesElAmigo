@@ -10,6 +10,7 @@
   const grid = $('#product-grid');
   const normalize = (text) => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const money = (price) => new Intl.NumberFormat(store.locale, { style: 'currency', currency: store.currency, maximumFractionDigits: 0 }).format(price);
+  const hasPrice = (product) => Number.isFinite(product.price);
   // No se introduce HTML procedente de nombres o descripciones editables.
   function node(tag, className, text) {
     const element = document.createElement(tag);
@@ -54,31 +55,34 @@
   }
   function detail(product) {
     const image = $('#detail-image');
-    image.src = product.image;
-    image.alt = `${product.illustration ? 'Ilustración provisional' : 'Fotografía'} de ${product.name}`;
+    image.hidden = !product.image;
+    if (product.image) {
+      image.src = product.image;
+      image.alt = `${product.illustration ? 'Ilustración provisional' : 'Fotografía'} de ${product.name}`;
+    } else {
+      image.removeAttribute('src');
+      image.alt = '';
+    }
     $('#detail-title').textContent = product.name;
-    $('#detail-category').textContent = `${product.category === 'relojes' ? 'Relojes' : 'Piezas de oro'} / ${product.model}`;
-    $('#detail-price').replaceChildren(priceNode(product.price));
-    $('#detail-description').textContent = product.description;
-    $('#detail-example').hidden = !store.pricesAreExamples;
+    $('#detail-category').textContent = `${product.category === 'relojes' ? 'Stock' : 'Piezas de oro'} / ${product.model}`;
+    $('#detail-price').replaceChildren(hasPrice(product) ? priceNode(product.price) : '');
+    $('#detail-description').textContent = product.preview ? 'Ficha de muestra. La foto, la referencia y el precio se añadirán al registrar una pieza de este modelo.' : (product.description || '');
+    $('#detail-example').textContent = product.preview ? 'Ficha de muestra' : 'Precio de ejemplo';
+    $('#detail-example').hidden = !product.preview && (!store.pricesAreExamples || !hasPrice(product));
     $('#detail-image-caption').hidden = !product.illustration;
-    const specs = product.category === 'relojes' ? [['Modelo', product.model], ['Color', product.color], ['Correa', product.strap], ['Personalización', 'Aftermarket']] : [['Pieza', 'Centenario mexicano'], ['Valor nominal', '50 pesos'], ['Oro puro', '37.5 gramos']];
-    $('#detail-specs').replaceChildren(...specs.map(([label, value]) => {
+    const specs = product.category === 'relojes'
+      ? [['Modelo', product.model], ['Referencia', product.reference], ['Color', product.color], ['Correa', product.strap], ['Configuración', 'Original de fábrica']]
+      : [['Pieza', 'Centenario mexicano'], ['Valor nominal', '50 pesos'], ['Oro puro', '37.5 gramos']];
+    $('#detail-specs').replaceChildren(...specs.filter(([, value]) => value).map(([label, value]) => {
       const row = node('div');
       row.append(node('dt', '', label), node('dd', '', value));
       return row;
     }));
-    $('#detail-contact').replaceChildren(contactAction(product));
-    $('#detail-footnote').textContent = product.category === 'relojes' ? 'Personalización aftermarket. Consulta las características de esta pieza antes de comprar.' : 'Consulta el año, la condición y la disponibilidad de esta pieza antes de comprar.';
+    $('#detail-contact').replaceChildren(...(product.preview ? [] : [contactAction(product)]));
+    $('#detail-footnote').textContent = product.preview ? '' : 'Consulta las características y la disponibilidad de esta pieza antes de comprar.';
     showDialog($('#product-dialog'));
   }
-  function card(product) {
-    const article = node('article', 'product-card');
-    const button = node('button', 'product-button');
-    button.type = 'button';
-    button.setAttribute('aria-label', `Ver ${product.name}, ${money(product.price)} ${store.currency}`);
-    const picture = node('div', 'product-picture');
-    picture.append(node('span', 'product-category', product.model));
+  function productImage(product) {
     const img = node('img');
     img.src = product.image;
     img.alt = `${product.illustration ? 'Ilustración provisional' : 'Fotografía'} de ${product.name}`;
@@ -87,16 +91,26 @@
     img.loading = 'lazy';
     img.decoding = 'async';
     imageFallback(img);
-    picture.append(img);
+    return img;
+  }
+  function card(product) {
+    const article = node('article', 'product-card');
+    const button = node('button', 'product-button');
+    button.type = 'button';
+    const label = hasPrice(product) ? `${money(product.price)} ${store.currency}` : product.preview ? 'Ficha de muestra' : 'Precio a consultar';
+    button.setAttribute('aria-label', `Ver ${product.name}, ${label}`);
+    const picture = node('div', 'product-picture');
+    picture.append(node('span', 'product-category', product.model));
+    picture.append(product.image ? productImage(product) : node('span', 'stock-photo-pending', 'Foto pendiente'));
     if (product.illustration) picture.append(node('span', 'image-caption', 'VISTA ILUSTRATIVA'));
     const arrow = node('span', 'product-open-icon', '↗');
     arrow.setAttribute('aria-hidden', 'true');
     picture.append(arrow);
     const info = node('div', 'product-info');
-    const meta = product.category === 'relojes' ? `${product.strap === 'Piel' ? 'CORREA DE PIEL' : 'BRAZALETE'} / ${product.color}` : 'MÉXICO / ORO';
+    const meta = product.category === 'relojes' ? 'CONFIGURACIÓN ORIGINAL' : 'MÉXICO / ORO';
     info.append(node('p', 'product-meta', meta), node('h3', 'product-title', product.name));
     const price = node('p', 'product-price');
-    price.append(priceNode(product.price));
+    price.append(hasPrice(product) ? priceNode(product.price) : label);
     info.append(price);
     button.append(picture, info);
     button.addEventListener('click', () => detail(product));
@@ -121,17 +135,24 @@
     const query = normalize(fields.search.value);
     const filtered = products.filter(p =>
       (state.category === 'todos' || p.category === state.category) &&
-      (!query || normalize(`${p.name} ${p.model} ${p.color} ${p.strap} ${p.category} ${p.description}`).includes(query)) &&
+      (!query || normalize([p.name, p.model, p.reference, p.color, p.strap, p.category, p.description].filter(Boolean).join(' ')).includes(query)) &&
       (!fields.color.value || p.color === fields.color.value) &&
       (!fields.strap.value || p.strap === fields.strap.value) &&
       (!fields.model.value || p.model === fields.model.value)
     );
-    if (fields.sort.value === 'price-asc') filtered.sort((a, b) => a.price - b.price);
-    if (fields.sort.value === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+    if (fields.sort.value !== 'featured') {
+      const direction = fields.sort.value === 'price-asc' ? 1 : -1;
+      const sortPrice = (product) => hasPrice(product) ? direction * product.price : Infinity;
+      filtered.sort((a, b) => sortPrice(a) - sortPrice(b) || 0);
+    }
     grid.replaceChildren(...filtered.map(card));
     $('#empty-state').hidden = filtered.length > 0;
     grid.hidden = filtered.length === 0;
-    $('#result-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'pieza encontrada' : 'piezas encontradas'}`;
+    const samples = filtered.filter(product => product.preview).length;
+    const count = filtered.length - samples;
+    const pieces = `${count} ${count === 1 ? 'pieza encontrada' : 'piezas encontradas'}`;
+    const previews = `${samples} ${samples === 1 ? 'ficha de muestra' : 'fichas de muestra'}`;
+    $('#result-count').textContent = samples ? (count ? `${pieces} · ${previews}` : previews) : pieces;
     $('#reset-filters').hidden = !Object.values(fields).some(field => field.id === 'sort' ? field.value !== 'featured' : !!field.value);
   }
   function reset() {
@@ -140,6 +161,9 @@
   }
   function category(value) {
     state.category = value;
+    const title = { relojes: 'Relojes en stock', centenarios: 'Centenarios de oro', todos: 'Stock y centenarios' };
+    $('#catalog-title').replaceChildren(title[value], node('span', 'accent-dot', '.'));
+    $('.catalog .section-description').hidden = value !== 'relojes';
     $$('.tab').forEach(tab => {
       const active = tab.dataset.category === value;
       tab.classList.toggle('active', active);
@@ -203,17 +227,44 @@
   $$('.brand').forEach(element => { if (element.hasAttribute('aria-label')) element.setAttribute('aria-label', `${store.name}, inicio`); });
   $('#year').textContent = new Date().getFullYear();
   $('#example-note').hidden = !store.pricesAreExamples;
-  $('#watch-count').textContent = String(products.filter(p => p.category === 'relojes').length).padStart(2, '0');
+  const stock = products.filter(product => product.category === 'relojes');
+  const saleStock = stock.filter(product => !product.preview);
+  $('#watch-count').textContent = String(saleStock.length).padStart(2, '0');
   $('#coin-count').textContent = String(products.filter(p => p.category === 'centenarios').length).padStart(2, '0');
-  const featured = products.find(p => p.featured) || products.find(p => p.category === 'relojes') || products[0];
+  const featured = saleStock.find(product => product.featured && product.image) || saleStock.find(product => product.image);
   if (featured) {
+    $('#stock-families').hidden = true;
+    $('#hero-image').hidden = false;
     $('#hero-image').src = featured.image;
     $('#hero-image').alt = `${featured.illustration ? 'Ilustración provisional' : 'Fotografía'} de ${featured.name}`;
     $('.hero-arch .image-caption').hidden = !featured.illustration;
     $('#hero-product-name').textContent = featured.name;
+    $('#hero-product').hidden = false;
     $('#hero-product').addEventListener('click', () => detail(featured));
-    $('.hero-index').textContent = `01 / ${String(products.filter(p => p.category === 'relojes').length).padStart(2, '0')}`;
-  } else { $('#hero-product').hidden = true; }
+  } else {
+    const models = new Set(stock.map(product => product.model).filter(Boolean));
+    for (const model of models) {
+      const link = node('a', 'stock-family-link', model);
+      link.href = '#coleccion';
+      const arrow = node('span', '', '↗');
+      arrow.setAttribute('aria-hidden', 'true');
+      link.append(arrow);
+      link.addEventListener('click', () => {
+        category('relojes');
+        fields.model.value = model;
+        render();
+      });
+      $('#stock-family-list').append(link);
+    }
+    $('#stock-families').hidden = models.size === 0;
+  }
+  $('#custom-grid').replaceChildren(...window.CUSTOMIZED_WATCHES.map(watch => {
+    const figure = node('figure', 'custom-piece');
+    const picture = node('div', 'product-picture');
+    picture.append(productImage(watch));
+    figure.append(picture, node('figcaption', 'product-title', watch.name));
+    return figure;
+  }));
   const coin = products.find(p => p.category === 'centenarios');
   if (coin) {
     const image = $('.gold-visual img');
