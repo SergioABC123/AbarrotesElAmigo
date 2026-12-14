@@ -29,6 +29,10 @@
       image.alt = 'Imagen no disponible de esta pieza';
     }, { once: true });
   }
+  function imageAlt(product) {
+    if (product.preview) return `Imagen genérica de referencia para ${product.name}`;
+    return `${product.illustration ? 'Ilustración provisional' : 'Fotografía'} de ${product.name}`;
+  }
   function phone() { return String(store.phone || '').replace(/\D/g, ''); }
   function whatsappLink(product) {
     const message = product ? `Hola, me interesa ${product.name} (referencia ${product.id}). ¿Me puedes dar más información?` : `Hola, me gustaría conocer más sobre la colección de ${store.name}.`;
@@ -58,7 +62,7 @@
     image.hidden = !product.image;
     if (product.image) {
       image.src = product.image;
-      image.alt = `${product.illustration ? 'Ilustración provisional' : 'Fotografía'} de ${product.name}`;
+      image.alt = imageAlt(product);
     } else {
       image.removeAttribute('src');
       image.alt = '';
@@ -66,10 +70,11 @@
     $('#detail-title').textContent = product.name;
     $('#detail-category').textContent = `${product.category === 'relojes' ? 'Stock' : 'Piezas de oro'} / ${product.model}`;
     $('#detail-price').replaceChildren(hasPrice(product) ? priceNode(product.price) : '');
-    $('#detail-description').textContent = product.preview ? 'Ficha de muestra. La foto, la referencia y el precio se añadirán al registrar una pieza de este modelo.' : (product.description || '');
+    $('#detail-description').textContent = product.preview ? 'La foto de la pieza, la referencia y el precio se añadirán al registrar un reloj de este modelo.' : (product.description || '');
     $('#detail-example').textContent = product.preview ? 'Ficha de muestra' : 'Precio de ejemplo';
     $('#detail-example').hidden = !product.preview && (!store.pricesAreExamples || !hasPrice(product));
-    $('#detail-image-caption').hidden = !product.illustration;
+    $('#detail-image-caption').textContent = product.preview ? 'IMAGEN DE REFERENCIA' : 'VISTA ILUSTRATIVA';
+    $('#detail-image-caption').hidden = !product.image || !(product.preview || product.illustration);
     const specs = product.category === 'relojes'
       ? [['Modelo', product.model], ['Referencia', product.reference], ['Color', product.color], ['Correa', product.strap], ['Configuración', 'Original de fábrica']]
       : [['Pieza', 'Centenario mexicano'], ['Valor nominal', '50 pesos'], ['Oro puro', '37.5 gramos']];
@@ -85,7 +90,7 @@
   function productImage(product) {
     const img = node('img');
     img.src = product.image;
-    img.alt = `${product.illustration ? 'Ilustración provisional' : 'Fotografía'} de ${product.name}`;
+    img.alt = imageAlt(product);
     img.width = 500;
     img.height = 650;
     img.loading = 'lazy';
@@ -102,7 +107,9 @@
     const picture = node('div', 'product-picture');
     picture.append(node('span', 'product-category', product.model));
     picture.append(product.image ? productImage(product) : node('span', 'stock-photo-pending', 'Foto pendiente'));
-    if (product.illustration) picture.append(node('span', 'image-caption', 'VISTA ILUSTRATIVA'));
+    if (product.image && (product.preview || product.illustration)) {
+      picture.append(node('span', 'image-caption', product.preview ? 'IMAGEN DE REFERENCIA' : 'VISTA ILUSTRATIVA'));
+    }
     const arrow = node('span', 'product-open-icon', '↗');
     arrow.setAttribute('aria-hidden', 'true');
     picture.append(arrow);

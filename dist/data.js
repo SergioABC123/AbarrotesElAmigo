@@ -17,9 +17,9 @@ window.STORE = {
 
 // Sustituye las fichas de muestra por piezas reales con foto, precio y descripción.
 window.PRODUCTS = [
-  { id: 'muestra-santos', name: 'Cartier Santos', category: 'relojes', model: 'Santos', preview: true },
-  { id: 'muestra-tank', name: 'Cartier Tank', category: 'relojes', model: 'Tank', preview: true },
-  { id: 'muestra-100', name: 'Cartier 100', category: 'relojes', model: '100', preview: true },
+  { id: 'muestra-santos', name: 'Cartier Santos', category: 'relojes', model: 'Santos', preview: true, image: 'assets/stock-referencia-santos.jpg' },
+  { id: 'muestra-tank', name: 'Cartier Tank', category: 'relojes', model: 'Tank', preview: true, image: 'assets/stock-referencia-tank.jpg' },
+  { id: 'muestra-100', name: 'Cartier 100', category: 'relojes', model: '100', preview: true, image: 'assets/stock-referencia-100.jpg' },
   {
     id: 'centenario-01', name: 'Centenario · 50 pesos', price: 85000,
     category: 'centenarios', model: 'Centenario', color: 'Dorado', strap: '',
