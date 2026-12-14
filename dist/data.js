@@ -17,9 +17,24 @@ window.STORE = {
 
 // Sustituye las fichas de muestra por piezas reales con foto, precio y descripción.
 window.PRODUCTS = [
-  { id: 'muestra-santos', name: 'Cartier Santos', category: 'relojes', model: 'Santos', preview: true, image: 'assets/stock-referencia-santos.jpg' },
-  { id: 'muestra-tank', name: 'Cartier Tank', category: 'relojes', model: 'Tank', preview: true, image: 'assets/stock-referencia-tank.jpg' },
-  { id: 'muestra-100', name: 'Cartier 100', category: 'relojes', model: '100', preview: true, image: 'assets/stock-referencia-100.jpg' },
+  {
+    id: 'muestra-santos', name: 'Cartier Santos', price: 129000,
+    category: 'relojes', model: 'Santos', reference: 'DEMO-SANTOS', color: 'Plateado', strap: 'Brazalete',
+    preview: true, image: 'assets/stock-referencia-santos.jpg',
+    description: 'Caja cuadrada de esquinas redondeadas, carátula blanca y brazalete de acabado cepillado.',
+  },
+  {
+    id: 'muestra-tank', name: 'Cartier Tank', price: 74500,
+    category: 'relojes', model: 'Tank', reference: 'DEMO-TANK', color: 'Negro', strap: 'Piel',
+    preview: true, image: 'assets/stock-referencia-tank.jpg',
+    description: 'Caja rectangular, carátula marfil con números romanos y correa negra.',
+  },
+  {
+    id: 'muestra-100', name: 'Cartier 100', price: 98500,
+    category: 'relojes', model: '100', reference: 'DEMO-100', color: 'Café', strap: 'Piel',
+    preview: true, image: 'assets/stock-referencia-100.jpg',
+    description: 'Caja de bordes redondeados, carátula crema y correa café con costuras visibles.',
+  },
   {
     id: 'centenario-01', name: 'Centenario · 50 pesos', price: 85000,
     category: 'centenarios', model: 'Centenario', color: 'Dorado', strap: '',

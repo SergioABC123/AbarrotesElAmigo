@@ -70,8 +70,8 @@
     $('#detail-title').textContent = product.name;
     $('#detail-category').textContent = `${product.category === 'relojes' ? 'Stock' : 'Piezas de oro'} / ${product.model}`;
     $('#detail-price').replaceChildren(hasPrice(product) ? priceNode(product.price) : '');
-    $('#detail-description').textContent = product.preview ? 'La foto de la pieza, la referencia y el precio se añadirán al registrar un reloj de este modelo.' : (product.description || '');
-    $('#detail-example').textContent = product.preview ? 'Ficha de muestra' : 'Precio de ejemplo';
+    $('#detail-description').textContent = product.description || '';
+    $('#detail-example').textContent = product.preview ? 'Ficha de muestra · Precio y datos de ejemplo' : 'Precio de ejemplo';
     $('#detail-example').hidden = !product.preview && (!store.pricesAreExamples || !hasPrice(product));
     $('#detail-image-caption').textContent = product.preview ? 'IMAGEN DE REFERENCIA' : 'VISTA ILUSTRATIVA';
     $('#detail-image-caption').hidden = !product.image || !(product.preview || product.illustration);
@@ -102,7 +102,9 @@
     const article = node('article', 'product-card');
     const button = node('button', 'product-button');
     button.type = 'button';
-    const label = hasPrice(product) ? `${money(product.price)} ${store.currency}` : product.preview ? 'Ficha de muestra' : 'Precio a consultar';
+    const label = hasPrice(product)
+      ? `${product.preview ? 'Precio de ejemplo, ' : ''}${money(product.price)} ${store.currency}`
+      : product.preview ? 'Ficha de muestra' : 'Precio a consultar';
     button.setAttribute('aria-label', `Ver ${product.name}, ${label}`);
     const picture = node('div', 'product-picture');
     picture.append(node('span', 'product-category', product.model));
@@ -114,7 +116,7 @@
     arrow.setAttribute('aria-hidden', 'true');
     picture.append(arrow);
     const info = node('div', 'product-info');
-    const meta = product.category === 'relojes' ? 'CONFIGURACIÓN ORIGINAL' : 'MÉXICO / ORO';
+    const meta = product.preview ? 'PRECIO DE EJEMPLO' : product.category === 'relojes' ? 'CONFIGURACIÓN ORIGINAL' : 'MÉXICO / ORO';
     info.append(node('p', 'product-meta', meta), node('h3', 'product-title', product.name));
     const price = node('p', 'product-price');
     price.append(hasPrice(product) ? priceNode(product.price) : label);
