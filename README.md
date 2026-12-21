@@ -17,12 +17,12 @@ Visita `http://localhost:8000`. Para detenerlo, pulsa `Ctrl+C` en la terminal.
 Todo el contenido editable está en `dist/data.js`:
 
 - `window.STORE`: configuración general, incluido el nombre provisional **Pendiente** y el teléfono.
-- `window.PRODUCTS`: catálogo comercial de relojes sin modificaciones y centenarios. Las fichas con `preview: true` son muestras sin consulta de compra. Sustitúyelas por los relojes disponibles cuando tengas sus datos.
+- `window.PRODUCTS`: catálogo comercial de relojes sin modificaciones y centenarios. Incluye las fotografías de stock y sus tamaños. Las fichas con `preview: true` son muestras sin consulta de compra.
 - `window.CUSTOMIZED_WATCHES`: galería de personalizaciones. Cada entrada tiene un nombre y la ruta de una foto. Estas entradas quedan fuera de la búsqueda, los precios y las consultas del catálogo.
 
 Los precios se escriben como números, sin `$`, comas ni texto; por ejemplo, `12500`. La tienda los muestra en pesos mexicanos (MXN). Mantén un identificador distinto para cada producto y conserva los nombres de las propiedades existentes.
 
-Cuando hayas añadido tus precios y descripciones reales, cambia `pricesAreExamples: true` a `pricesAreExamples: false` para ocultar los avisos de datos de ejemplo. Marca con `featured: true` el reloj en stock que quieres mostrar en la portada y agrega su fotografía.
+Cuando hayas añadido tus precios y descripciones reales, cambia `pricesAreExamples: true` a `pricesAreExamples: false` para ocultar los avisos de datos de ejemplo. Usa `featuredTheme: 'light'` para el reloj de portada del tema claro y `featuredTheme: 'dark'` para el del tema oscuro. `featured: true` selecciona un reloj de respaldo para ambos temas.
 
 El teléfono se configura una sola vez en `STORE.phone`. Escribe únicamente dígitos, con código de país, sin `+`, espacios ni guiones; por ejemplo, un número mexicano con prefijo `52`. Inicialmente está vacío: los enlaces de pedido quedan deshabilitados y la página muestra un aviso hasta que lo completes.
 
@@ -39,6 +39,7 @@ En cada producto cuya imagen ya sea una fotografía real, cambia `illustration: 
   price: 18500,
   category: 'relojes', // o 'centenarios'
   model: 'Santos',
+  size: 'Grande',
   reference: 'Tu referencia de fábrica',
   color: 'Verde',
   strap: 'Piel', // 'Brazalete' u otro valor

@@ -71,25 +71,31 @@
 
       <div class="hero-copy">
         <p class="eyebrow"><span class="tiny-line"></span> CARTIER EN STOCK</p>
-        <h1 id="hero-title">Relojes en su<br><em>estado original.</em></h1>
-        <p class="hero-note">Explora la colección de relojes Cartier sin modificaciones, con familias como Santos, Tank y 100.</p>
+        <h1 id="hero-title">El tiempo,<br><em>a tu manera.</em></h1>
+        <p class="hero-description">Hay piezas que dan la hora.<br>Y otras que dicen quién eres.</p>
+        <p class="hero-note">Explora nuestra colección de relojes Cartier en su configuración original y piezas de oro.</p>
         <a class="button button-primary" href="#coleccion">Ver relojes en stock <span aria-hidden="true">↗</span></a>
+        <div class="hero-bottom"><span>PERSONALIDAD EN CADA DETALLE</span><span class="scroll-cue" aria-hidden="true">↓</span></div>
       </div>
 
-      <!-- Una fotografía de stock confirmada sustituye esta lista en la portada. -->
+      <!-- featuredTheme en data.js selecciona el reloj de cada modo. -->
       <div class="hero-visual stock-hero">
         <div class="hero-arch">
-          <div class="stock-families" id="stock-families">
+          <span class="hero-edition" id="hero-edition">LA COLECCIÓN / SANTOS</span>
+          <div class="hero-halo"></div>
+          <div class="stock-families" id="stock-families" hidden>
             <p class="eyebrow">EXPLORAR POR MODELO</p>
             <div class="stock-family-list" id="stock-family-list"></div>
           </div>
-          <img id="hero-image" alt="" width="500" height="650" fetchpriority="high" hidden>
+          <img id="hero-image" src="assets/stock-santos-grande-blanco.png" alt="Fotografía de Santos de Cartier grande blanco" width="1080" height="1080" fetchpriority="high">
+          <span class="hero-side-note">UNA EXPRESIÓN PROPIA</span>
           <span class="image-caption" hidden>VISTA ILUSTRATIVA</span>
         </div>
-        <button class="hero-product" id="hero-product" type="button" hidden>
-          <span><small>RELOJ EN STOCK</small><strong id="hero-product-name"></strong></span>
+        <button class="hero-product" id="hero-product" type="button">
+          <span><small>RELOJ EN STOCK</small><strong id="hero-product-name">Santos de Cartier · Grande blanco</strong></span>
           <span class="round-arrow" aria-hidden="true">↗</span>
         </button>
+        <span class="hero-index">01 / 17</span>
       </div>
     </section>
 
@@ -114,7 +120,7 @@
 
       <!-- =================================================
            6. BUSCADOR, FILTROS Y ORDEN POR PRECIO
-           Las opciones de color, correa y modelo se generan
+           Las opciones de color, correa, modelo y tamaño se generan
            con los datos de los productos en data.js.
            ================================================= -->
       <form class="filter-bar" id="filters" role="search" aria-label="Filtrar catálogo">
@@ -141,6 +147,11 @@
           <select id="model"><option value="">Todos los modelos</option></select>
         </div>
 
+        <div class="filter-field">
+          <label for="size">TAMAÑO</label>
+          <select id="size"><option value="">Todos los tamaños</option></select>
+        </div>
+
         <div class="filter-field sort-field">
           <label for="sort">ORDENAR POR</label>
           <select id="sort">
@@ -159,7 +170,7 @@
         <button id="reset-filters" class="text-button" type="button" hidden>Limpiar filtros <span aria-hidden="true">×</span></button>
 
         <!-- Se oculta con pricesAreExamples: false en STORE de data.js. -->
-        <span class="example-note" id="example-note">Vista de prueba</span>
+        <span class="example-note" id="example-note">Precios de ejemplo</span>
       </div>
 
       <!-- Contenedor de tarjetas: app.js las crea a partir de PRODUCTS.
@@ -170,7 +181,7 @@
       <div class="empty-state" id="empty-state" hidden>
         <span aria-hidden="true">⌕</span>
         <h3>No encontramos esa combinación.</h3>
-        <p>Prueba con otro color, modelo o tipo de correa.</p>
+        <p>Prueba con otro color, modelo, tamaño o tipo de correa.</p>
         <button class="button button-outline" id="empty-reset" type="button">Ver todas las piezas</button>
       </div>
 

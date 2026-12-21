@@ -5,7 +5,10 @@
   const products = window.PRODUCTS;
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
-  const fields = { search: $('#search'), color: $('#color'), strap: $('#strap'), model: $('#model'), sort: $('#sort') };
+  const fields = { search: $('#search'), color: $('#color'), strap: $('#strap'), model: $('#model'), size: $('#size'), sort: $('#sort') };
+  const stock = products.filter(product => product.category === 'relojes');
+  const saleStock = stock.filter(product => !product.preview);
+  let currentFeatured;
   const state = { category: 'relojes' };
   const grid = $('#product-grid');
   const normalize = (text) => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -76,7 +79,7 @@
     $('#detail-image-caption').textContent = product.preview ? 'IMAGEN DE REFERENCIA' : 'VISTA ILUSTRATIVA';
     $('#detail-image-caption').hidden = !product.image || !(product.preview || product.illustration);
     const specs = product.category === 'relojes'
-      ? [['Modelo', product.model], ['Referencia', product.reference], ['Color', product.color], ['Correa', product.strap], ['Configuración', 'Original de fábrica']]
+      ? [['Modelo', product.model], ['Tamaño', product.size], ['Referencia', product.reference], ['Color', product.color], ['Correa', product.strap], ['Configuración', 'Original de fábrica']]
       : [['Pieza', 'Centenario mexicano'], ['Valor nominal', '50 pesos'], ['Oro puro', '37.5 gramos']];
     $('#detail-specs').replaceChildren(...specs.filter(([, value]) => value).map(([label, value]) => {
       const row = node('div');
@@ -100,10 +103,11 @@
   }
   function card(product) {
     const article = node('article', 'product-card');
+    if (product.category === 'relojes') article.classList.add('stock-product-card');
     const button = node('button', 'product-button');
     button.type = 'button';
     const label = hasPrice(product)
-      ? `${product.preview ? 'Precio de ejemplo, ' : ''}${money(product.price)} ${store.currency}`
+      ? `${product.preview || store.pricesAreExamples ? 'Precio de ejemplo, ' : ''}${money(product.price)} ${store.currency}`
       : product.preview ? 'Ficha de muestra' : 'Precio a consultar';
     button.setAttribute('aria-label', `Ver ${product.name}, ${label}`);
     const picture = node('div', 'product-picture');
@@ -116,20 +120,25 @@
     arrow.setAttribute('aria-hidden', 'true');
     picture.append(arrow);
     const info = node('div', 'product-info');
-    const meta = product.preview ? 'PRECIO DE EJEMPLO' : product.category === 'relojes' ? 'CONFIGURACIÓN ORIGINAL' : 'MÉXICO / ORO';
+    const meta = product.category === 'relojes'
+      ? [product.size, product.strap, product.color].filter(Boolean).join(' / ').toUpperCase() || 'CONFIGURACIÓN ORIGINAL'
+      : 'MÉXICO / ORO';
     info.append(node('p', 'product-meta', meta), node('h3', 'product-title', product.name));
     const price = node('p', 'product-price');
     price.append(hasPrice(product) ? priceNode(product.price) : label);
+    if (hasPrice(product) && (store.pricesAreExamples || product.preview)) {
+      price.append(node('small', '', '· Ejemplo'));
+    }
     info.append(price);
     button.append(picture, info);
     button.addEventListener('click', () => detail(product));
     article.append(button);
     return article;
   }
-  function fillSelect(field, values, selected) {
+  function fillSelect(field, values, selected, compare = (a, b) => a.localeCompare(b, store.locale)) {
     // Conserva la primera opción («Todos…»).
     [...field.options].slice(1).forEach(option => option.remove());
-    [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, store.locale)).forEach(value => field.add(new Option(value, value)));
+    [...new Set(values.filter(Boolean))].sort(compare).forEach(value => field.add(new Option(value, value)));
     if ([...field.options].some(option => option.value === selected)) field.value = selected;
     else field.value = '';
   }
@@ -138,16 +147,21 @@
     fillSelect(fields.color, group.map(p => p.color), fields.color.value);
     fillSelect(fields.strap, group.map(p => p.strap), fields.strap.value);
     fillSelect(fields.model, group.map(p => p.model), fields.model.value);
+    const sizeOrder = ['Mini', 'Chico', 'Mediano', 'Grande', 'XL'];
+    const sizeRank = (size) => sizeOrder.includes(size) ? sizeOrder.indexOf(size) : sizeOrder.length;
+    fillSelect(fields.size, group.map(p => p.size), fields.size.value, (a, b) => sizeRank(a) - sizeRank(b) || a.localeCompare(b, store.locale));
     fields.strap.disabled = state.category === 'centenarios';
+    fields.size.disabled = state.category === 'centenarios';
   }
   function render() {
     const query = normalize(fields.search.value);
     const filtered = products.filter(p =>
       (state.category === 'todos' || p.category === state.category) &&
-      (!query || normalize([p.name, p.model, p.reference, p.color, p.strap, p.category, p.description].filter(Boolean).join(' ')).includes(query)) &&
+      (!query || normalize([p.name, p.model, p.size, p.reference, p.color, p.strap, p.category, p.description].filter(Boolean).join(' ')).includes(query)) &&
       (!fields.color.value || p.color === fields.color.value) &&
       (!fields.strap.value || p.strap === fields.strap.value) &&
-      (!fields.model.value || p.model === fields.model.value)
+      (!fields.model.value || p.model === fields.model.value) &&
+      (!fields.size.value || p.size === fields.size.value)
     );
     if (fields.sort.value !== 'featured') {
       const direction = fields.sort.value === 'price-asc' ? 1 : -1;
@@ -197,9 +211,9 @@
     themeToggle.setAttribute('aria-pressed', String(dark));
     themeToggle.setAttribute('aria-label', dark ? 'Activar modo claro' : 'Activar modo oscuro');
     $('meta[name="theme-color"]').content = dark ? '#0b0b0c' : '#f8f7f3';
+    renderHero(theme);
     if (save) { try { localStorage.setItem('pendiente-theme', theme); } catch (_) { /* También funciona sin almacenamiento. */ } }
   }
-  applyTheme(document.documentElement.dataset.theme);
   themeToggle.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
 
   $$('dialog').forEach(dialog => {
@@ -236,36 +250,47 @@
   $$('.brand').forEach(element => { if (element.hasAttribute('aria-label')) element.setAttribute('aria-label', `${store.name}, inicio`); });
   $('#year').textContent = new Date().getFullYear();
   $('#example-note').hidden = !store.pricesAreExamples;
-  const stock = products.filter(product => product.category === 'relojes');
-  const saleStock = stock.filter(product => !product.preview);
   $('#watch-count').textContent = String(saleStock.length).padStart(2, '0');
   $('#coin-count').textContent = String(products.filter(p => p.category === 'centenarios').length).padStart(2, '0');
-  const featured = saleStock.find(product => product.featured && product.image) || saleStock.find(product => product.image);
-  if (featured) {
-    $('#stock-families').hidden = true;
-    $('#hero-image').hidden = false;
-    $('#hero-image').src = featured.image;
-    $('#hero-image').alt = `${featured.illustration ? 'Ilustración provisional' : 'Fotografía'} de ${featured.name}`;
-    $('.hero-arch .image-caption').hidden = !featured.illustration;
-    $('#hero-product-name').textContent = featured.name;
-    $('#hero-product').hidden = false;
-    $('#hero-product').addEventListener('click', () => detail(featured));
-  } else {
-    const models = new Set(stock.map(product => product.model).filter(Boolean));
-    for (const model of models) {
-      const link = node('a', 'stock-family-link', model);
-      link.href = '#coleccion';
-      const arrow = node('span', '', '↗');
-      arrow.setAttribute('aria-hidden', 'true');
-      link.append(arrow);
-      link.addEventListener('click', () => {
-        category('relojes');
-        fields.model.value = model;
-        render();
-      });
-      $('#stock-family-list').append(link);
+  function renderHero(theme) {
+    const featured = saleStock.find(product => product.featuredTheme === theme && product.image)
+      || saleStock.find(product => product.featured && product.image)
+      || saleStock.find(product => product.image);
+    currentFeatured = featured;
+    $('#stock-families').hidden = Boolean(featured) || !stock.length;
+    $('#hero-image').hidden = !featured;
+    $('#hero-product').hidden = !featured;
+    $('#hero-edition').hidden = !featured;
+    $('.hero-side-note').hidden = !featured;
+    $('.hero-index').hidden = !featured;
+    if (!featured) {
+      $('.hero-arch .image-caption').hidden = true;
+      return;
     }
-    $('#stock-families').hidden = models.size === 0;
+    $('#hero-image').src = featured.image;
+    $('#hero-image').alt = imageAlt(featured);
+    $('.hero-arch .image-caption').hidden = !featured.illustration;
+    $('#hero-edition').textContent = `LA COLECCIÓN / ${featured.model.toUpperCase()}`;
+    $('#hero-product-name').textContent = featured.name;
+    const position = String(saleStock.indexOf(featured) + 1).padStart(2, '0');
+    $('.hero-index').textContent = `${position} / ${String(saleStock.length).padStart(2, '0')}`;
+  }
+  $('#hero-product').addEventListener('click', () => {
+    if (currentFeatured) detail(currentFeatured);
+  });
+  const models = new Set(stock.map(product => product.model).filter(Boolean));
+  for (const model of models) {
+    const link = node('a', 'stock-family-link', model);
+    link.href = '#coleccion';
+    const arrow = node('span', '', '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    link.append(arrow);
+    link.addEventListener('click', () => {
+      category('relojes');
+      fields.model.value = model;
+      render();
+    });
+    $('#stock-family-list').append(link);
   }
   $('#custom-grid').replaceChildren(...window.CUSTOMIZED_WATCHES.map(watch => {
     const figure = node('figure', 'custom-piece');
@@ -284,6 +309,7 @@
   }
   imageFallback($('#hero-image'));
   imageFallback($('#detail-image'));
+  applyTheme(document.documentElement.dataset.theme);
   updateFilterOptions();
   render();
 })();
