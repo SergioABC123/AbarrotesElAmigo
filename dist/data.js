@@ -122,5 +122,5 @@ window.CUSTOMIZED_WATCHES = [
   { name: 'Santos 06 · Verde / Plata', image: 'assets/santos-acero-cara-verde.png' },
   { name: 'Santos 07 · Rosa', image: 'assets/santos-cuero-rosa.png' },
   { name: 'Santos 08 · Negro / Plata', image: 'assets/santos-acero-cara-negra.png' },
-  { name: 'Santos 09 · Total negro', image: 'assets/santos-acero-negro.png' },
+  { name: 'Santos 09 · Total negro', image: 'assets/santos-acero-negro.png', featured: true },
 ];

@@ -292,7 +292,28 @@
     });
     $('#stock-family-list').append(link);
   }
-  $('#custom-grid').replaceChildren(...window.CUSTOMIZED_WATCHES.map(watch => {
+  const customWatches = window.CUSTOMIZED_WATCHES;
+  const customFeatured = customWatches.find(watch => watch.featured && watch.image)
+    || customWatches.find(watch => watch.image);
+  const customFeature = $('#custom-feature');
+  customFeature.hidden = !customFeatured;
+  if (customFeatured) {
+    const image = $('#custom-feature-image');
+    imageFallback(image);
+    image.src = customFeatured.image;
+    image.alt = imageAlt(customFeatured);
+    $('#custom-feature-name').textContent = customFeatured.name;
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          customFeature.classList.add('is-visible');
+          observer.disconnect();
+        }
+      }, { threshold: .3 });
+      observer.observe(customFeature);
+    }
+  }
+  $('#custom-grid').replaceChildren(...customWatches.map(watch => {
     const figure = node('figure', 'custom-piece');
     const picture = node('div', 'product-picture');
     picture.append(productImage(watch));
