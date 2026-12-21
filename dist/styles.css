@@ -160,111 +160,11 @@ dialog{color:var(--ink);background:var(--bg);border:1px solid var(--line);paddin
 
 .custom-section {
   margin-top: 65px;
-  background: var(--surface);
-}
-
-.custom-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(28px, 6vw, 86px);
-  margin-bottom: 58px;
-}
-
-.custom-copy h2 {
-  font-size: clamp(36px, 4.6vw, 62px);
+  background: var(--bg);
 }
 
 .custom-section .section-description {
   max-width: 42ch;
-  margin: 20px 0 26px;
-  font-size: 14px;
-}
-
-.custom-feature {
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-  justify-self: end;
-  margin: 0;
-  padding-bottom: 24px;
-}
-
-.custom-arch {
-  min-height: 420px;
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--hero) 75%, var(--ink) 25%), var(--hero) 72%);
-}
-
-.custom-arch .hero-halo {
-  top: 50%;
-  left: 50%;
-  width: 68%;
-  height: auto;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-}
-
-.custom-arch img {
-  width: 82%;
-  height: 380px;
-  margin-top: 0;
-  transform: rotate(-12deg);
-}
-
-.custom-feature figcaption {
-  position: absolute;
-  bottom: 0;
-  left: 24px;
-  right: 24px;
-  padding: 18px 22px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  font: clamp(18px, 2.3vw, 24px)/1.3 var(--serif);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .custom-feature.is-visible .custom-arch img {
-    animation: custom-watch-entrance 2.6s ease-in-out;
-  }
-
-  .custom-feature.is-visible .hero-halo {
-    animation: custom-halo-entrance 2.6s ease-out;
-  }
-
-  .custom-feature:hover .custom-arch img {
-    transform: translateY(-7px) rotate(-7deg);
-  }
-
-  @keyframes custom-watch-entrance {
-    0% { transform: translateY(16px) rotate(-6deg); opacity: .55; }
-    55% { transform: translateY(-9px) rotate(-15deg); opacity: 1; }
-    100% { transform: translateY(0) rotate(-12deg); opacity: 1; }
-  }
-
-  @keyframes custom-halo-entrance {
-    from { transform: translate(-50%, -50%) scale(.87); opacity: .4; }
-    to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-  }
-}
-
-@media (max-width: 820px) {
-  .custom-intro {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
-    margin-bottom: 36px;
-  }
-
-  .custom-feature {
-    justify-self: center;
-  }
-
-  .custom-arch {
-    min-height: 365px;
-  }
-
-  .custom-arch img {
-    height: 325px;
-  }
 }
 
 .custom-piece {
@@ -273,6 +173,12 @@ dialog{color:var(--ink);background:var(--bg);border:1px solid var(--line);paddin
 
 .custom-piece figcaption {
   margin-top: 12px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .custom-piece:hover .product-picture img {
+    transform: scale(1.045) rotate(-2deg);
+  }
 }
 
 .faq-list p a {

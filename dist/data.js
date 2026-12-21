@@ -114,13 +114,13 @@ window.PRODUCTS = [
 
 // Galería informativa. Estas piezas quedan fuera del catálogo y de WhatsApp.
 window.CUSTOMIZED_WATCHES = [
-  { name: 'Santos 01 · Verde', image: 'assets/santos-cuero-verde.png' },
-  { name: 'Santos 02 · Azul', image: 'assets/santos-cuero-azul.png' },
-  { name: 'Santos 03 · Naranja', image: 'assets/santos-cuero-naranja.png' },
-  { name: 'Santos 04 · Azul / Plata', image: 'assets/santos-acero-cara-azul.png' },
-  { name: 'Santos 05 · Negro', image: 'assets/santos-cuero-negro.png' },
-  { name: 'Santos 06 · Verde / Plata', image: 'assets/santos-acero-cara-verde.png' },
-  { name: 'Santos 07 · Rosa', image: 'assets/santos-cuero-rosa.png' },
-  { name: 'Santos 08 · Negro / Plata', image: 'assets/santos-acero-cara-negra.png' },
-  { name: 'Santos 09 · Total negro', image: 'assets/santos-acero-negro.png', featured: true },
+  { name: 'Santos 01 · Verde', model: 'Santos de Cartier', image: 'assets/santos-cuero-verde.png' },
+  { name: 'Santos 02 · Azul', model: 'Santos de Cartier', image: 'assets/santos-cuero-azul.png' },
+  { name: 'Santos 03 · Naranja', model: 'Santos de Cartier', image: 'assets/santos-cuero-naranja.png' },
+  { name: 'Santos 04 · Azul / Plata', model: 'Santos de Cartier', image: 'assets/santos-acero-cara-azul.png' },
+  { name: 'Santos 05 · Negro', model: 'Santos de Cartier', image: 'assets/santos-cuero-negro.png' },
+  { name: 'Santos 06 · Verde / Plata', model: 'Santos de Cartier', image: 'assets/santos-acero-cara-verde.png' },
+  { name: 'Santos 07 · Rosa', model: 'Santos de Cartier', image: 'assets/santos-cuero-rosa.png' },
+  { name: 'Santos 08 · Negro / Plata', model: 'Santos de Cartier', image: 'assets/santos-acero-cara-negra.png' },
+  { name: 'Santos 09 · Total negro', model: 'Santos de Cartier', image: 'assets/santos-acero-negro.png' },
 ];
