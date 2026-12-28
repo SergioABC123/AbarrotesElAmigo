@@ -28,13 +28,30 @@
   }
   function imageFallback(image) {
     image.addEventListener('error', () => {
+      image.classList.remove('coin-reference-image');
       image.src = 'assets/image-placeholder.svg';
       image.alt = 'Imagen no disponible de esta pieza';
     }, { once: true });
   }
   function imageAlt(product) {
+    if (product.imageAlt) return product.imageAlt;
     if (product.preview) return `Imagen genérica de referencia para ${product.name}`;
     return `${product.illustration ? 'Ilustración provisional' : 'Fotografía'} de ${product.name}`;
+  }
+  function imageCaption(product) {
+    if (!product.image) return '';
+    if (product.preview || product.referenceImage) return 'IMAGEN DE REFERENCIA';
+    return product.illustration ? 'VISTA ILUSTRATIVA' : '';
+  }
+  function setImageCredit(element, credit) {
+    element.replaceChildren();
+    element.hidden = !credit;
+    if (!credit) return;
+    const author = node('a', '', credit.author);
+    author.href = credit.source;
+    const license = node('a', '', credit.license);
+    license.href = credit.licenseUrl;
+    element.append('Foto de referencia: ', author, ' · ', license, ' · ', credit.changes);
   }
   function phone() { return String(store.phone || '').replace(/\D/g, ''); }
   function whatsappLink(product) {
@@ -63,6 +80,7 @@
   function detail(product) {
     const image = $('#detail-image');
     image.hidden = !product.image;
+    image.classList.toggle('coin-reference-image', Boolean(product.coinPair));
     if (product.image) {
       image.src = product.image;
       image.alt = imageAlt(product);
@@ -76,8 +94,10 @@
     $('#detail-description').textContent = product.description || '';
     $('#detail-example').textContent = product.preview ? 'Ficha de muestra · Precio y datos de ejemplo' : 'Precio de ejemplo';
     $('#detail-example').hidden = !product.preview && (!store.pricesAreExamples || !hasPrice(product));
-    $('#detail-image-caption').textContent = product.preview ? 'IMAGEN DE REFERENCIA' : 'VISTA ILUSTRATIVA';
-    $('#detail-image-caption').hidden = !product.image || !(product.preview || product.illustration);
+    const caption = imageCaption(product);
+    $('#detail-image-caption').textContent = caption;
+    $('#detail-image-caption').hidden = !caption;
+    setImageCredit($('#detail-image-credit'), product.imageCredit);
     const specs = product.category === 'relojes'
       ? [['Modelo', product.model], ['Tamaño', product.size], ['Referencia', product.reference], ['Color', product.color], ['Correa', product.strap], ['Configuración', 'Original de fábrica']]
       : [['Pieza', 'Centenario mexicano'], ['Valor nominal', '50 pesos'], ['Oro puro', '37.5 gramos']];
@@ -94,6 +114,7 @@
     const img = node('img');
     img.src = product.image;
     img.alt = imageAlt(product);
+    if (product.coinPair) img.classList.add('coin-reference-image');
     img.width = 500;
     img.height = 650;
     img.loading = 'lazy';
@@ -113,9 +134,8 @@
     const picture = node('div', 'product-picture');
     picture.append(node('span', 'product-category', product.model));
     picture.append(product.image ? productImage(product) : node('span', 'stock-photo-pending', 'Foto pendiente'));
-    if (product.image && (product.preview || product.illustration)) {
-      picture.append(node('span', 'image-caption', product.preview ? 'IMAGEN DE REFERENCIA' : 'VISTA ILUSTRATIVA'));
-    }
+    const caption = imageCaption(product);
+    if (caption) picture.append(node('span', 'image-caption', caption));
     const arrow = node('span', 'product-open-icon', '↗');
     arrow.setAttribute('aria-hidden', 'true');
     picture.append(arrow);
@@ -304,8 +324,12 @@
   if (coin) {
     const image = $('.gold-visual img');
     image.src = coin.image;
-    image.alt = `${coin.illustration ? 'Ilustración provisional' : 'Fotografía'} de ${coin.name}`;
-    $('.gold-visual .image-caption').hidden = !coin.illustration;
+    image.alt = imageAlt(coin);
+    image.classList.toggle('coin-reference-image', Boolean(coin.coinPair));
+    const caption = imageCaption(coin);
+    $('.gold-visual .image-caption').textContent = caption;
+    $('.gold-visual .image-caption').hidden = !caption;
+    setImageCredit($('#gold-credit'), coin.imageCredit);
     imageFallback(image);
   }
   imageFallback($('#hero-image'));

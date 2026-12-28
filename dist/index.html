@@ -193,8 +193,7 @@
          =================================================== -->
     <section class="gold-section container" id="centenarios" aria-labelledby="gold-title">
 
-      <!-- app.js toma la imagen del primer producto cuya category
-           sea 'centenarios'. illustration: false oculta el rótulo. -->
+      <!-- app.js toma la imagen y su crédito del primer centenario en data.js. -->
       <div class="gold-visual">
         <span class="gold-corner">MÉXICO / 50 PESOS</span>
         <img src="assets/centenario.svg" alt="Ilustración de referencia de una moneda de oro; no es una fotografía del producto" width="420" height="420" loading="lazy">
@@ -213,6 +212,8 @@
 
         <!-- Selecciona los centenarios y lleva al catálogo. -->
         <button id="view-coins" class="button button-outline" type="button">Explorar centenarios <span aria-hidden="true">↗</span></button>
+        <div class="coin-credit" id="gold-credit" hidden></div>
+        <p class="coin-archive"><a href="https://commons.wikimedia.org/wiki/File:50_Pesos,_Mexico,_1921_-_National_Museum_of_American_History_-_DSC00266.jpg">Ver ejemplar de 1921 en Wikimedia Commons</a> · Daderot, CC0</p>
       </div>
     </section>
 
@@ -338,6 +339,7 @@
         <p class="detail-price" id="detail-price"></p>
         <p class="detail-example" id="detail-example">Precio de ejemplo</p>
         <p class="detail-description" id="detail-description"></p>
+        <p class="coin-credit" id="detail-image-credit" hidden></p>
 
         <!-- Características generadas por app.js. -->
         <dl class="detail-specs" id="detail-specs"></dl>

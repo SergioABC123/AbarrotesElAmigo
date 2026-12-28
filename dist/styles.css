@@ -163,6 +163,36 @@ dialog{color:var(--ink);background:var(--bg);border:1px solid var(--line);paddin
   background: var(--bg);
 }
 
+/* La foto de 1947 contiene las dos caras alineadas en una sola imagen. */
+.gold-visual img.coin-reference-image,
+.product-picture img.coin-reference-image,
+.detail-image-wrap img.coin-reference-image {
+  width: 86%;
+  height: auto;
+  max-height: none;
+  padding: 0;
+  aspect-ratio: 1048 / 512;
+  filter: none;
+  mask-image: radial-gradient(closest-side, #000 98%, transparent 100%), radial-gradient(closest-side, #000 98%, transparent 100%);
+  mask-size: 48.85% 100%;
+  mask-position: left center, right center;
+  mask-repeat: no-repeat;
+}
+
+.coin-credit,
+.gold-copy > .coin-archive:not(.eyebrow) {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.coin-credit a,
+.coin-archive a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .custom-section .section-description {
   max-width: 42ch;
 }

@@ -107,7 +107,13 @@ window.PRODUCTS = [
   {
     id: 'centenario-01', name: 'Centenario · 50 pesos', price: 85000,
     category: 'centenarios', model: 'Centenario', color: 'Dorado', strap: '',
-    image: 'assets/centenario.svg', illustration: true,
+    image: 'assets/centenario-1947-referencia.webp', referenceImage: true, coinPair: true,
+    imageAlt: 'Centenario de 1947 de referencia, con la Victoria Alada y el águila',
+    imageCredit: {
+      author: 'sirqitous (Eric Golub)', source: 'https://meltvalue.com/mx/precio-del-centenario',
+      license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/deed.es',
+      changes: 'Recorte y fondo ocultado',
+    },
     description: 'Moneda mexicana de 50 pesos, conocida como Centenario, con 37.5 gramos de oro puro. Descripción de ejemplo: añade el año, la condición y los detalles de la pieza que ofreces.',
   },
 ];
