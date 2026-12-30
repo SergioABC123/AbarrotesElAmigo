@@ -7,7 +7,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f3">
-  <meta name="description" content="Explora nuestra colección de relojes personalizados aftermarket y centenarios de oro. Encuentra una pieza a tu manera.">
+  <meta name="description" content="Explora relojes Cartier en su configuración original y centenarios de oro.">
   <title>Pendiente · Relojes & piezas de oro</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
@@ -44,7 +44,8 @@
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
-        <a href="#coleccion">Colección</a>
+        <a href="#coleccion">Stock</a>
+        <a href="#personalizaciones">Personalizaciones</a>
         <a href="#centenarios">Centenarios</a>
         <a href="#nosotros">Nuestra esencia</a>
         <a href="#preguntas">Dudas</a>
@@ -69,72 +70,58 @@
          =================================================== -->
     <section class="hero container" aria-labelledby="hero-title">
 
-      <!-- Textos de presentación: puedes editarlos directamente aquí. -->
       <div class="hero-copy">
-        <p class="eyebrow"><span class="tiny-line"></span> UN ESTILO. TU TIEMPO.</p>
+        <p class="eyebrow"><span class="tiny-line"></span> CARTIER EN STOCK</p>
         <h1 id="hero-title">El tiempo,<br><em>a tu manera.</em></h1>
         <p class="hero-description">Hay piezas que dan la hora.<br>Y otras que dicen quién eres.</p>
-        <p class="hero-note">Descubre nuestra selección de relojes personalizados aftermarket y piezas de oro.</p>
-        <a class="button button-primary" href="#coleccion">Explorar colección <span aria-hidden="true">↗</span></a>
+        <p class="hero-note">Explora nuestra colección de relojes Cartier en su configuración original y piezas de oro.</p>
+        <a class="button button-primary" href="#coleccion">Ver relojes en stock <span aria-hidden="true">↗</span></a>
         <div class="hero-bottom"><span>PERSONALIDAD EN CADA DETALLE</span><span class="scroll-cue" aria-hidden="true">↓</span></div>
       </div>
 
-      <!-- La imagen y el nombre se toman del producto con featured: true
-           en data.js. Los valores de aquí son los iniciales del HTML. -->
-      <div class="hero-visual">
+      <!-- featuredTheme en data.js selecciona el reloj de cada modo. -->
+      <div class="hero-visual stock-hero">
         <div class="hero-arch">
-          <span class="hero-edition">LA COLECCIÓN / SANTOS</span>
+          <span class="hero-edition" id="hero-edition">LA COLECCIÓN / SANTOS</span>
           <div class="hero-halo"></div>
-          <img id="hero-image" src="assets/watch-black.svg" alt="Ilustración provisional de un reloj totalmente negro" width="500" height="650" fetchpriority="high">
+          <div class="stock-families" id="stock-families" hidden>
+            <p class="eyebrow">EXPLORAR POR MODELO</p>
+            <div class="stock-family-list" id="stock-family-list"></div>
+          </div>
+          <img id="hero-image" src="assets/stock-santos-grande-blanco.png" alt="Fotografía de Santos de Cartier grande blanco" width="1080" height="1080" fetchpriority="high">
           <span class="hero-side-note">UNA EXPRESIÓN PROPIA</span>
-          <span class="image-caption">VISTA ILUSTRATIVA</span>
+          <span class="image-caption" hidden>VISTA ILUSTRATIVA</span>
         </div>
-
         <button class="hero-product" id="hero-product" type="button">
-          <span><small>EL DETALLE LO CAMBIA TODO</small><strong id="hero-product-name">Santos 09 · Total negro</strong></span>
+          <span><small>RELOJ EN STOCK</small><strong id="hero-product-name">Santos de Cartier · Grande blanco</strong></span>
           <span class="round-arrow" aria-hidden="true">↗</span>
         </button>
-
-        <span class="hero-index">01 <span>/</span> 09</span>
+        <span class="hero-index">01 / 17</span>
       </div>
     </section>
 
     <!-- ===================================================
-         4. FRANJA DECORATIVA
-         =================================================== -->
-    <div class="collection-ribbon" aria-label="Nuestra propuesta">
-      <div class="container ribbon-inner">
-        <span>DISEÑO CON CARÁCTER</span>
-        <span class="ribbon-star" aria-hidden="true">✧</span>
-        <span>PERSONALIZACIÓN AFTERMARKET</span>
-        <span class="ribbon-star" aria-hidden="true">✧</span>
-        <span>PIEZAS A TU MANERA</span>
-      </div>
-    </div>
-
-    <!-- ===================================================
-         5. CATÁLOGO: TÍTULO Y CATEGORÍAS
+         4. CATÁLOGO: TÍTULO Y CATEGORÍAS
          =================================================== -->
     <section class="catalog container section-space" id="coleccion" aria-labelledby="catalog-title">
       <div class="section-heading">
         <div>
-          <!-- <p class="eyebrow">ENCUENTRA TU PRÓXIMA PIEZA</p>-->
-          <h2 id="catalog-title">Personalizaciones que manejamos<span class="accent-dot">.</span></h2>
+          <h2 id="catalog-title">Relojes en stock<span class="accent-dot">.</span></h2>
         </div>
-        <p class="section-description">Distintos colores. Una misma actitud.<br>Elige el detalle que va contigo.</p>
+        <p class="section-description">Piezas Cartier en su configuración original.</p>
       </div>
 
       <!-- data-category corresponde a category en los productos.
            app.js calcula los contadores automáticamente. -->
       <div class="catalog-tabs" role="group" aria-label="Categorías">
-        <button class="tab active" data-category="relojes" type="button" aria-pressed="true">Relojes <span id="watch-count">09</span></button>
+        <button class="tab active" data-category="relojes" type="button" aria-pressed="true">Stock <span id="watch-count">00</span></button>
         <button class="tab" data-category="centenarios" type="button" aria-pressed="false">Centenarios <span id="coin-count">01</span></button>
         <button class="tab" data-category="todos" type="button" aria-pressed="false">Ver todo</button>
       </div>
 
       <!-- =================================================
            6. BUSCADOR, FILTROS Y ORDEN POR PRECIO
-           Las opciones de color, correa y modelo se generan
+           Las opciones de color, correa, modelo y tamaño se generan
            con los datos de los productos en data.js.
            ================================================= -->
       <form class="filter-bar" id="filters" role="search" aria-label="Filtrar catálogo">
@@ -161,6 +148,11 @@
           <select id="model"><option value="">Todos los modelos</option></select>
         </div>
 
+        <div class="filter-field">
+          <label for="size">TAMAÑO</label>
+          <select id="size"><option value="">Todos los tamaños</option></select>
+        </div>
+
         <div class="filter-field sort-field">
           <label for="sort">ORDENAR POR</label>
           <select id="sort">
@@ -175,11 +167,11 @@
            7. RESULTADOS Y TARJETAS DE PRODUCTOS
            ================================================= -->
       <div class="catalog-meta">
-        <p id="result-count" role="status" aria-live="polite">9 piezas en la colección</p>
+        <p id="result-count" role="status" aria-live="polite"></p>
         <button id="reset-filters" class="text-button" type="button" hidden>Limpiar filtros <span aria-hidden="true">×</span></button>
 
         <!-- Se oculta con pricesAreExamples: false en STORE de data.js. -->
-        <span class="example-note" id="example-note">Precios y textos de ejemplo</span>
+        <span class="example-note" id="example-note">Precios de ejemplo</span>
       </div>
 
       <!-- Contenedor de tarjetas: app.js las crea a partir de PRODUCTS.
@@ -190,7 +182,7 @@
       <div class="empty-state" id="empty-state" hidden>
         <span aria-hidden="true">⌕</span>
         <h3>No encontramos esa combinación.</h3>
-        <p>Prueba con otro color, modelo o tipo de correa.</p>
+        <p>Prueba con otro color, modelo, tamaño o tipo de correa.</p>
         <button class="button button-outline" id="empty-reset" type="button">Ver todas las piezas</button>
       </div>
 
@@ -202,8 +194,7 @@
          =================================================== -->
     <section class="gold-section container" id="centenarios" aria-labelledby="gold-title">
 
-      <!-- app.js toma la imagen del primer producto cuya category
-           sea 'centenarios'. illustration: false oculta el rótulo. -->
+      <!-- app.js toma la imagen y su crédito del primer centenario en data.js. -->
       <div class="gold-visual">
         <span class="gold-corner">MÉXICO / 50 PESOS</span>
         <img src="assets/centenario.svg" alt="Ilustración de referencia de una moneda de oro; no es una fotografía del producto" width="420" height="420" loading="lazy">
@@ -222,6 +213,21 @@
 
         <!-- Selecciona los centenarios y lleva al catálogo. -->
         <button id="view-coins" class="button button-outline" type="button">Explorar centenarios <span aria-hidden="true">↗</span></button>
+        <div class="coin-credit" id="gold-credit" hidden></div>
+        <p class="coin-archive"><a href="https://commons.wikimedia.org/wiki/File:50_Pesos,_Mexico,_1921_-_National_Museum_of_American_History_-_DSC00266.jpg">Ver ejemplar de 1921 en Wikimedia Commons</a> · Daderot, CC0</p>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         GALERÍA DE PERSONALIZACIONES
+         =================================================== -->
+    <section class="custom-section" id="personalizaciones" aria-labelledby="custom-title">
+      <div class="container section-space">
+        <div class="section-heading">
+          <h2 id="custom-title">Personalizaciones<span class="accent-dot">.</span></h2>
+          <p class="section-description">Galería de relojes intervenidos después de su fabricación. Las modificaciones, como el engaste de diamantes, se realizan fuera de Cartier.</p>
+        </div>
+        <div class="product-grid custom-grid" id="custom-grid"></div>
       </div>
     </section>
 
@@ -236,7 +242,7 @@
         <h2 id="about-title">No se trata solo<br>de llevar un reloj.<br><em>Se trata de hacerlo tuyo.</em></h2>
         <div>
           <p>Nos gustan las piezas con personalidad. Los contrastes, los detalles y esa forma de expresar tu estilo sin decir una palabra.</p>
-          <p>Nuestra colección reúne relojes Cartier con personalizaciones aftermarket. Cada pieza es una invitación a encontrar tu propia combinación.</p>
+          <p>Nuestra colección en stock reúne relojes Cartier en su configuración original.</p>
           <a class="inline-link" href="#coleccion">Encuentra la tuya <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -251,28 +257,20 @@
 
         <div class="faq-list">
           <details>
-            <summary>¿Los relojes son originales? ¿Qué significa aftermarket?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Vendemos exclusivamente relojes Cartier auténticos que conservan sus componentes originales. La personalización <em>aftermarket</em> se realiza después de la fabricación. Un taller independiente de Cartier prepara las perforaciones y engasta los diamantes.</p>
+            <summary>¿Qué significa «en stock»?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Es nuestra selección de relojes Cartier originales y sin modificaciones. En cada ficha puedes consultar los datos de la pieza y, cuando esté disponible, solicitar información para comprarla.</p>
           </details>
           <details>
-            <summary>¿Los diamantes son naturales? ¿Incluyen certificado?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Sí, utilizamos diamantes naturales de tamaño pequeño. Por su tamaño, se entregan sin certificados gemológicos individuales.</p>
+            <summary>¿Qué datos puedo consultar antes de comprar?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Puedes pedir la referencia, el número de serie y el detalle de lo que incluye la pieza, como la caja y sus papeles. La referencia distingue la versión del modelo. El número de serie identifica el reloj individual.</p>
           </details>
           <details>
-            <summary>¿Qué incluye mi compra y qué datos recibiré del reloj?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Cada reloj se entrega con su caja y sus papeles. Al confirmar tu compra, te compartiremos los datos de la pieza, incluida la referencia del modelo y el número de serie. La referencia identifica la versión del reloj y puede coincidir con la de otras unidades. El número de serie identifica tu reloj en particular.</p>
+            <summary>¿Cómo confirmo la entrega o el envío?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Al consultar una pieza disponible, te confirmaremos las opciones y el plazo de entrega.</p>
           </details>
           <details>
-            <summary>¿Cuánto tarda la entrega?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>El plazo estimado es de <strong>dos semanas a un mes</strong> a partir de la confirmación de la compra. Ese tiempo contempla la preparación del reloj y el engaste de los diamantes.</p>
-          </details>
-          <details>
-            <summary>¿Podré ver mi reloj antes de recibirlo?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Antes de la entrega te enviaremos un video de tu reloj, su caja, sus papeles y todo lo que incluye la compra. Si eliges envío, también grabaremos cómo empacamos y sellamos el paquete y cómo lo entregamos a la paquetería.</p>
-          </details>
-          <details>
-            <summary>¿Cuentan con refacciones originales?<span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Sí, contamos con refacciones originales para los modelos que vendemos.</p>
+            <summary>¿Dónde puedo ver las modificaciones?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>En la <a href="#personalizaciones">galería de personalizaciones</a> puedes ver ejemplos de trabajos independientes realizados después de la fabricación del reloj.</p>
           </details>
         </div>
       </div>
@@ -304,7 +302,8 @@
       </a>
 
       <div class="footer-links">
-        <a href="#coleccion">Colección</a>
+        <a href="#coleccion">Stock</a>
+        <a href="#personalizaciones">Personalizaciones</a>
         <a href="#centenarios">Centenarios</a>
         <a href="#preguntas">Preguntas frecuentes</a>
         <button type="button" class="text-button contact-trigger">Contacto ↗</button>
@@ -330,7 +329,7 @@
     <div class="detail-layout">
       <!-- Foto de la pieza seleccionada. -->
       <div class="detail-image-wrap">
-        <img id="detail-image" src="assets/watch-black.svg" alt="" width="500" height="650">
+        <img id="detail-image" alt="" width="500" height="650">
         <span id="detail-image-caption" class="image-caption">VISTA ILUSTRATIVA</span>
       </div>
 
@@ -341,6 +340,7 @@
         <p class="detail-price" id="detail-price"></p>
         <p class="detail-example" id="detail-example">Precio de ejemplo</p>
         <p class="detail-description" id="detail-description"></p>
+        <p class="coin-credit" id="detail-image-credit" hidden></p>
 
         <!-- Características generadas por app.js. -->
         <dl class="detail-specs" id="detail-specs"></dl>
@@ -348,7 +348,7 @@
         <!-- Botón de WhatsApp o aviso si no hay teléfono configurado. -->
         <div class="detail-contact" id="detail-contact"></div>
 
-        <p class="detail-footnote" id="detail-footnote">Personalización aftermarket. Consulta las características de esta pieza antes de comprar.</p>
+        <p class="detail-footnote" id="detail-footnote">Consulta las características de esta pieza antes de comprar.</p>
         <button class="text-button back-button" data-close="product-dialog" type="button">← Seguir explorando</button>
       </div>
     </div>
