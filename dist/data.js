@@ -4,7 +4,7 @@
    Las ilustraciones SVG se pueden sustituir por tus fotos PNG.
    ============================================================ */
 window.STORE = {
-  name: 'Dorvé',
+  name: 'puto el que lo lea ',
   tagline: 'Relojes & piezas de oro',
   // Un solo número para toda la tienda. Código de país + número,
   // únicamente dígitos. Ejemplo de formato para México: 52XXXXXXXXXX.
